@@ -1,18 +1,19 @@
 # Climate & Biodiversity Discourse Observatory
 
-**A reproducible pilot for tracking biodiversity-loss and climate-extreme frames in German and international news discourse.**
+**A small pilot project exploring computational approaches to climate and biodiversity discourse in German- and English-language news.**
 
-This project is designed as a demonstrator for the Leipzig University / BBCe E04-2 doctoral-research topic. It implements a transparent, testable workflow:
+I developed this project to practise and demonstrate a research workflow relevant to the study of how news media discuss climate extremes, biodiversity loss, and environmental responses.
 
-1. Load and validate article-level news records.
-2. Clean text and remove exact duplicates.
-3. Detect interpretable discourse frames using bilingual seed lexicons.
-4. Discover corpus-specific themes with TF-IDF + NMF topic modelling.
-5. Link articles to documented climate and biodiversity policy events.
-6. Aggregate attention by month and language.
-7. Export tables, figures, and a machine-readable run report.
+The workflow:
+1. Loads and checks article records.
+2. Cleans text and removes exact duplicates.
+3. Identifies possible media frames using German- and English-language seed dictionaries.
+4. Explores recurring themes with TF-IDF and NMF topic modelling.
+5. Links articles to selected climate and biodiversity events using dates and keywords.
+6. Summarises article attention by month and language.
+7. Exports tables, charts, and a run report.
 
-> **Important:** The included records are synthetic demonstration examples, not real news articles and not empirical findings. Replace them with legally accessible, documented article-level data before drawing scientific conclusions. The Leipzig Corpora Collection is a useful Leipzig-based resource, but its sentence-level products do not preserve full article-level context; check the licence and permitted use for each selected corpus.
+**About the sample data:** The repository includes a small synthetic dataset created to test the workflow and illustrate its outputs. It is a technical and methodological pilot, not an analysis of actual news coverage. The frame dictionaries are exploratory and have not been validated against human annotations.
 
 ## Quick start
 
@@ -29,7 +30,7 @@ pip install -r requirements.txt
 python run_pipeline.py --input data/sample_news.csv --output outputs
 ```
 
-The pipeline runs a lightweight NMF baseline. To change the number of topics:
+To change the number of topics:
 
 ```bash
 python run_pipeline.py --input data/sample_news.csv --output outputs --topics 5
@@ -43,8 +44,7 @@ python -m unittest discover -s tests -v
 
 ## Outputs
 
-The run creates:
-
+The pipeline creates:
 - `outputs/cleaned_articles.csv`
 - `outputs/frame_counts.csv`
 - `outputs/monthly_attention.csv`
@@ -54,87 +54,66 @@ The run creates:
 - `outputs/frame_distribution.png`
 - `outputs/run_report.json`
 
-## Input data schema
+## Input data
 
-CSV columns:
+The input CSV uses these columns:
 
 | Column | Required | Description |
 |---|---:|---|
-| `article_id` | yes | Stable unique record identifier |
-| `date` | yes | Publication date, `YYYY-MM-DD` |
+| `article_id` | yes | Unique record identifier |
+| `date` | yes | Publication date in YYYY-MM-DD format |
 | `language` | yes | `de` or `en` in this pilot |
-| `source` | no | Publisher/source name |
-| `title` | yes | Headline/title |
+| `source` | no | Publisher or source |
+| `title` | yes | Article headline |
 | `text` | yes | Article text or an appropriately licensed excerpt |
 | `url` | no | Canonical article URL |
 
-The code deliberately does not scrape publisher websites. Bring data collected under an appropriate legal basis and terms of use. Store only fields you are permitted to process and share.
+The project does not scrape publisher websites. Any future use of real news data would need to respect the relevant access conditions, copyright, licences, and terms of use.
 
-## Methodological notes
+## Methods
 
-### Frame detection
-The bilingual lexicons are **seed dictionaries**, not validated classifiers. An article can receive multiple frame labels. Lexicon hits are useful for exploratory measurement, but they can miss context, irony, negation, and polysemy. Extend and validate them with a documented annotation protocol.
+### Media-frame identification
 
-Frames included:
+The pilot uses bilingual seed dictionaries to flag five possible frames:
 - `climate_urgency`
 - `climate_scepticism`
 - `biodiversity_as_buffer`
 - `biodiversity_loss`
 - `adaptation_and_resilience`
 
+These dictionary matches are exploratory indicators, not validated classifications. They can miss context, negation, irony, and differences in word meaning. An article may be assigned more than one frame.
+
 ### Topic modelling
-The default baseline uses TF-IDF features and non-negative matrix factorisation (NMF). This is intentionally interpretable and lightweight. For the doctoral-level extension, compare it with multilingual sentence embeddings and embedding-based clustering (e.g. BERTopic), and report sensitivity to model, preprocessing, topic number, and random seed.
+
+The topic-modelling baseline uses TF-IDF features and non-negative matrix factorisation (NMF). It provides an interpretable starting point for exploring recurring terms and themes. Multilingual sentence embeddings and embedding-based approaches such as BERTopic could be examined in a larger study.
 
 ### Event matching
-Events are matched using a transparent date window and keyword aliases. The event file is a curated starting point, not a complete event database. An event match indicates temporal/textual proximity, not causality.
 
-### Validation plan
-Before making substantive claims:
-1. Build a sampling frame stratified by language, year, source, and detected frame.
-2. Write an annotation codebook with inclusion/exclusion rules and examples.
-3. Have at least two annotators independently label a suitable subset.
-4. Report Krippendorff's alpha or Cohen's kappa as appropriate.
-5. Compare automated labels against adjudicated human labels (precision, recall, F1).
-6. Conduct robustness checks with alternative lexicons, topic counts, and event windows.
+Articles are linked to selected events through a date window and keyword aliases. A match indicates a possible temporal and textual connection; it does not establish that an event caused a change in media coverage.
+
+### Validation
+
+A larger empirical study would require a documented annotation guide and human-labelled sample. Automated frame labels could then be compared with independent human annotations using precision, recall, F1, and an appropriate inter-annotator agreement measure, such as Cohen's kappa or Krippendorff's alpha.
 
 ## Research questions
 
-1. How does media attention to biodiversity loss and climate extremes vary over time and between German- and English-language outlets?
-2. Which frames co-occur with floods, droughts, and heatwaves?
-3. How does discourse change around COP, CBD, and IPCC milestones?
-4. Which actors and source types amplify, contest, or connect biodiversity and climate-risk narratives?
-
-## Proposed scale-up architecture
-
-`licensed source ingestion -> metadata harmonisation -> deduplication -> language detection -> multilingual embeddings -> topic/frame tracking -> event matching -> human validation -> dashboards and reproducible reports`
-
-For a 300-million-record corpus, use partitioned Parquet, streaming/batch processing, a vector index where justified, experiment tracking, and distributed compute. Do not load the full corpus into memory.
+1. How does news attention to biodiversity loss and climate extremes vary over time and between German- and English-language outlets?
+2. Which media frames appear in coverage of floods, droughts, and heatwaves?
+3. How does reporting relate to major COP, CBD, and IPCC milestones?
+4. How are biodiversity and climate-risk narratives connected in news discourse?
 
 ## Reproducibility
 
 - Fixed random seed for NMF.
-- Explicit input schema and validation.
-- Versioned event and lexicon files.
-- Tests for cleaning, frame detection, and event matching.
-- Synthetic data clearly separated from research data.
+- Explicit input schema and data checks.
+- Separate event and frame-dictionary files.
+- Tests for text cleaning, frame detection, and event matching.
+- Sample data clearly identified as synthetic.
 
-## Suggested next research upgrades
-
-- Replace synthetic examples with a legally accessible article-level dataset.
-- Add language-specific preprocessing and language detection.
-- Add multilingual embeddings and BERTopic as a comparative model.
-- Add actor extraction and source-level network analysis.
-- Evaluate temporal event windows and alternative baselines.
-- Add annotation interface and inter-annotator agreement reporting.
-
-## References and data resources
+## Data resources
 
 - Leipzig Corpora Collection / Wortschatz API: https://api.wortschatz-leipzig.de/ws/swagger-ui/index.html
 - Leipzig Corpora Collection corpus statistics: https://cls.wortschatz-leipzig.de/en
-- Text+ registry example for German news corpus: https://registry.text-plus.org/doc/collection/32ecb73d-5772-4f9d-a916-e3e248cd87ce
-- UNFCCC COP information: https://unfccc.int/process/bodies/supreme-bodies/conference-of-the-parties-cop
-- Copernicus account of July 2021 European flooding: https://climate.copernicus.eu/esotc/2021/flooding-july
-
-## Academic integrity
-
-This repository is a technical pilot prepared to demonstrate a research workflow. It does not claim affiliation with BBCe, Leipzig University, UFZ, or the named supervisors. Do not describe synthetic records as collected media data or claim model performance until you have run a documented evaluation on real, appropriately licensed data.
+- Text+ registry example for a German news corpus: https://registry.text-plus.org/doc/collection/32ecb73d-5772-4f9d-a916-e3e248cd87ce
+- UNFCCC Conference of the Parties: https://unfccc.int/process/bodies/supreme-bodies/conference-of-the-parties-cop
+- Copernicus report on the July 2021 European floods: https://climate.copernicus.eu/esotc/2021/flooding-july
