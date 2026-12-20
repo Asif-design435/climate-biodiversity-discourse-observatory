@@ -1,0 +1,16 @@
+{
+  "project": "Climate & Biodiversity Discourse Observatory",
+  "n_input_records": 24,
+  "n_articles": 24,
+  "n_duplicate_or_repeated_records_removed": 0,
+  "n_languages": 2,
+  "languages": [
+    "de",
+    "en"
+  ],
+  "n_event_matches": 13,
+  "n_topics": 4,
+  "random_seed": 42,
+  "data_status": "synthetic demonstration data; not real news",
+  "caveat": "Lexicon hits and event matches are exploratory indicators, not validated measurements or causal effects."
+}

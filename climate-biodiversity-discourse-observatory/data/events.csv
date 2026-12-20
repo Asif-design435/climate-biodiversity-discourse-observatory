@@ -1,0 +1,7 @@
+event_id,event_name,event_date,event_type,keywords
+E001,European floods (Germany and Belgium),2021-07-14,climate_extreme,Ahr|flood|Hochwasser|Überschwemmung
+E002,2018 European drought reference point,2018-07-01,climate_extreme,drought|Dürre|Ernteausfall
+E003,COP26 Glasgow,2021-10-31,policy_event,COP26|Glasgow climate summit|Klimakonferenz
+E004,COP27 Sharm el-Sheikh,2022-11-06,policy_event,COP27|Sharm el-Sheikh|Klimakonferenz
+E005,CBD COP15 Montreal,2022-12-07,biodiversity_policy,COP15|Kunming-Montreal|Biodiversitätskonferenz
+E006,IPCC AR6 Synthesis Report,2023-03-20,science_policy,IPCC|AR6|synthesis report|Synthesebericht

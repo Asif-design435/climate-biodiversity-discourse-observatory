@@ -1,0 +1,14 @@
+article_id,event_id,event_name,event_date,days_from_event
+N001,E002,2018 European drought reference point,2018-07-01,9
+N002,E002,2018 European drought reference point,2018-07-01,17
+N004,E002,2018 European drought reference point,2018-07-01,19
+N005,E001,European floods (Germany and Belgium),2021-07-14,1
+N006,E001,European floods (Germany and Belgium),2021-07-14,2
+N009,E003,COP26 Glasgow,2021-10-31,2
+N010,E003,COP26 Glasgow,2021-10-31,4
+N011,E004,COP27 Sharm el-Sheikh,2022-11-06,2
+N012,E004,COP27 Sharm el-Sheikh,2022-11-06,4
+N013,E005,CBD COP15 Montreal,2022-12-07,1
+N014,E005,CBD COP15 Montreal,2022-12-07,2
+N015,E006,IPCC AR6 Synthesis Report,2023-03-20,1
+N016,E006,IPCC AR6 Synthesis Report,2023-03-20,2
